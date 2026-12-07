@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [1.0.0] - 2026-10-01
+## [1.0.0]
 
 ### Added
 
@@ -24,7 +24,7 @@ All notable changes to this project are documented in this file.
 
 - No fixes recorded for this initial release.
 
-## [1.0.1] - 2026-10-17
+## [1.0.1]
 
 ### Added
 
@@ -43,3 +43,11 @@ All notable changes to this project are documented in this file.
 
 - TLV's memory behavior, now it imitates std::vector.
 
+## [1.1.1]
+
+### Added
+
+- Spanning tree protocols: STP, RSTP, MSTP, PVSTP
+- LLC and SNAP protocols
+- Link Aggregation: LACP (Marker, OAM), PAgP
+- Link Discovery: LLDP, CDP

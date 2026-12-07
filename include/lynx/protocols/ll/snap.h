@@ -12,6 +12,8 @@ namespace lynx::proto
     icu32 SNAP_OUI_CISCO   = 0x00000C;   // Cisco protocols (PVST+, CDP, ...)
 
     icu16 SNAP_PID_PVST    = 0x010B;     // Cisco PVST+ / Rapid-PVST+
+    icu16 SNAP_PID_PAGP    = 0x0104;     // Cisco PAgP
+    icu16 SNAP_PID_CDP     = 0x2000;     // Cisco Discovery Protocol
     icu16 SNAP_PID_VLAN    = 0x8100;     // 802.1Q when SNAP-encapsulated
 
     /**
@@ -73,6 +75,14 @@ namespace lynx::proto
 
             [[nodiscard]] bool is_pvst() const noexcept {
                 return oui() == SNAP_OUI_CISCO && pid() == SNAP_PID_PVST;
+            }
+
+            [[nodiscard]] bool is_pagp() const noexcept {
+                return oui() == SNAP_OUI_CISCO && pid() == SNAP_PID_PAGP;
+            }
+
+            [[nodiscard]] bool is_cdp() const noexcept {
+                return oui() == SNAP_OUI_CISCO && pid() == SNAP_PID_CDP;
             }
     };
 } // namespace lynx::proto

@@ -183,6 +183,8 @@ namespace lynx::proto
                     case 0x0800: return frame_type::Eth;    // IPv4
                     case 0x0806: return frame_type::Eth;    // ARP
                     case 0x86DD: return frame_type::Eth;    // IPv6
+                    case 0x8809: return frame_type::Eth;    // LACP
+                    case 0x88CC: return frame_type::Eth;    // LLDP
                     case 0x8100: return frame_type::Dot1Q;
                     case 0x88A8: return frame_type::QinQ;
                     case 0x8863:

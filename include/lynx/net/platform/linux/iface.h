@@ -62,7 +62,7 @@ namespace lynx::uni::io {
                 #if LYNX_CLOSE_ON_DESTROY == 1
                     if (is_open()) {
                         if (promisc_) {
-                            sock::set_promiscuous(fd_, ifindex_, false);
+                            (void)sock::set_promiscuous(fd_, ifindex_, false);
                         }
                         sock::close_fd(fd_);
                     }
@@ -144,7 +144,7 @@ namespace lynx::uni::io {
                 }
 
                 if (promisc_) {
-                    sock::set_promiscuous(fd_, ifindex_, false);
+                    (void)sock::set_promiscuous(fd_, ifindex_, false);
                 }
 
                 sock::close_fd(fd_);

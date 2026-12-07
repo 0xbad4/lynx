@@ -33,7 +33,7 @@
         "url": "./CHANGELOG.md",
         "type": "markdown",
         "icon": "bookmark",
-        "content": "# Changelog\n\nAll notable changes to this project are documented in this file.\n\n## [1.0.0] - 2026-10-01\n\n### Added\n\n* Initial release of the `lynx` library.\n* Header-only C++ interfaces for protocol parsing and object access.\n* Core support for buffer management, view handling, error reporting, and configuration types.\n* Ethernet frame support, including 802.1Q and QinQ tagging.\n* PPP and PPPoE protocol support, including LCP, CHAP, PAP, IPCP, and IPv6CP.\n* IPv4, IPv6, ARP, ICMP, ICMPv6, IGMP, TCP, UDP, and SCTP protocol definitions.\n* TLV and raw frame helper classes for protocol payload inspection.\n* Linux-specific network interface and socket utilities for interface lookup, raw socket creation, and address retrieval.\n* Unit tests covering link-layer protocol classification and socket/interface behavior.\n\n### Changed\n\n- No previous release history.\n\n### Fixed\n\n- No fixes recorded for this initial release.\n\n## [1.0.1] - 2026-10-17\n\n### Added\n\n- Added memory model documentation.\n- TLV mutators\n\n## Fixed\n\n- Interface::read - Potential dangling pointer issue in `Raw` construction when using a `view` that does not keep the underlying buffer alive. Now, `Raw` is constructed with a `shared_ptr` to the buffer's owner, ensuring the memory remains valid.\n\n- IPv4::patch - Checksum was written in host-order as checksum::inet returns a host-order value. Now, the checksum is converted to network byte order before patching the buffer. And the patching is done using a `const uint8_t*` pointer to avoid potential segmentation faults.\n\n- ProtocolBaseObject::unload - drops upperlayer thats just added if no trailing bytes.\n\n## Changed\n\n- TLV's memory behavior, now it imitates std::vector.\n\n"
+        "content": "# Changelog\n\nAll notable changes to this project are documented in this file.\n\n## [1.0.0]\n\n### Added\n\n* Initial release of the `lynx` library.\n* Header-only C++ interfaces for protocol parsing and object access.\n* Core support for buffer management, view handling, error reporting, and configuration types.\n* Ethernet frame support, including 802.1Q and QinQ tagging.\n* PPP and PPPoE protocol support, including LCP, CHAP, PAP, IPCP, and IPv6CP.\n* IPv4, IPv6, ARP, ICMP, ICMPv6, IGMP, TCP, UDP, and SCTP protocol definitions.\n* TLV and raw frame helper classes for protocol payload inspection.\n* Linux-specific network interface and socket utilities for interface lookup, raw socket creation, and address retrieval.\n* Unit tests covering link-layer protocol classification and socket/interface behavior.\n\n### Changed\n\n- No previous release history.\n\n### Fixed\n\n- No fixes recorded for this initial release.\n\n## [1.0.1]\n\n### Added\n\n- Added memory model documentation.\n- TLV mutators\n\n## Fixed\n\n- Interface::read - Potential dangling pointer issue in `Raw` construction when using a `view` that does not keep the underlying buffer alive. Now, `Raw` is constructed with a `shared_ptr` to the buffer's owner, ensuring the memory remains valid.\n\n- IPv4::patch - Checksum was written in host-order as checksum::inet returns a host-order value. Now, the checksum is converted to network byte order before patching the buffer. And the patching is done using a `const uint8_t*` pointer to avoid potential segmentation faults.\n\n- ProtocolBaseObject::unload - drops upperlayer thats just added if no trailing bytes.\n\n## Changed\n\n- TLV's memory behavior, now it imitates std::vector.\n\n## [1.1.1]\n\n### Added\n\n- Spanning tree protocols: STP, RSTP, MSTP, PVSTP\n- LLC and SNAP protocols\n- Link Aggregation: LACP (Marker, OAM), PAgP\n- Link Discovery: LLDP, CDP\n"
       },
       {
         "label": "Licence",
@@ -1068,6 +1068,422 @@
                 "file": "include/lynx/protocols/il/arp.h",
                 "line": 38,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/il/arp.h#L38"
+              }
+            },
+            {
+              "type": "class",
+              "name": "CDP",
+              "brief": "Cisco Discovery Protocol message.",
+              "bases": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "CDP",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "view",
+                      "default": "{}"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 67,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L67"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "CDP",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "version_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "ttl_",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 69,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L69"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 77,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L77"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 79,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L79"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 80,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L80"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "ttl",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 82,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L82"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "ttl",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 83,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L83"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "checksum",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 85,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L85"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "checksum",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 90,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L90"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_count",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t",
+                    "description": "Number of complete TLVs following the fixed CDP header."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 96,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L96"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_at",
+                  "access": "public",
+                  "brief": "Returns a TLV by its zero-based index.",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "index",
+                      "type": "uint32_t",
+                      "description": "Zero-based position among complete CDP TLVs."
+                    }
+                  ],
+                  "return": {
+                    "type": "cdp_tlv",
+                    "description": "The TLV, or an invalid node if out of range or malformed."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 114,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L114"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv",
+                  "access": "public",
+                  "brief": "Finds the first TLV with the requested type.",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "type_",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "cdp_tlv",
+                    "description": "The matching TLV, or an invalid node if absent or malformed."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 134,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L134"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "get_u16",
+                  "access": "protected",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 143,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L143"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 65,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L65"
+              }
+            },
+            {
+              "type": "class",
+              "name": "cdp_tlv",
+              "brief": "One Cisco Discovery Protocol type/length/value record.",
+              "bases": [
+                {
+                  "name": "view",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "view",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "method",
+                  "name": "type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 28,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L28"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 35,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L35"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "value",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 42,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L42"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "u32",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 49,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L49"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "u16",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/cdp.h",
+                    "line": 56,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L56"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 24,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L24"
               }
             },
             {
@@ -4364,6 +4780,1165 @@
             },
             {
               "type": "class",
+              "name": "LACP",
+              "brief": "IEEE 802.1AX Link Aggregation Control Protocol Data Unit.",
+              "bases": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "LACP",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "view",
+                      "default": "{}"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 42,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L42"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "LACP",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "actor_priority_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "actor_system_",
+                      "type": "const mn_mac&"
+                    },
+                    {
+                      "name": "actor_key_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "actor_port_priority_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "actor_port_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "actor_state_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "partner_priority_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "partner_system_",
+                      "type": "const mn_mac&"
+                    },
+                    {
+                      "name": "partner_key_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "partner_port_priority_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "partner_port_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "partner_state_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "collector_max_delay_",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 44,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L44"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 83,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L83"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 85,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L85"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 86,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L86"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 87,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L87"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 88,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L88"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 90,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L90"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 91,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L91"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 92,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L92"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 93,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L93"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_priority",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 94,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L94"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_priority",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 95,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L95"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_system",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "mn_mac"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 96,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L96"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_system",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "const mn_mac&"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 97,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L97"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_key",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 98,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L98"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_key",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 99,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L99"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_port_priority",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 100,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L100"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_port_priority",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 101,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L101"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_port",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 102,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L102"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_port",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 103,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L103"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_state",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 104,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L104"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "actor_state",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 105,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L105"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 107,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L107"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 108,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L108"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 109,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L109"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 110,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L110"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_priority",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 111,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L111"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_priority",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 112,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L112"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_system",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "mn_mac"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 113,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L113"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_system",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "const mn_mac&"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 114,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L114"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_key",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 115,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L115"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_key",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 116,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L116"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_port_priority",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 117,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L117"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_port_priority",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 118,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L118"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_port",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 119,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L119"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_port",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 120,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L120"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_state",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 121,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L121"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "partner_state",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 122,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L122"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "collector_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 124,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L124"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "collector_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 125,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L125"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "collector_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 126,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L126"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "collector_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 127,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L127"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "collector_max_delay",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 128,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L128"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "collector_max_delay",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 129,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L129"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 131,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L131"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 132,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L132"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 133,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L133"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 134,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L134"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "state_actor",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "bit",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 136,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L136"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "state_partner",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "bit",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 137,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L137"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "get_u16",
+                  "access": "protected",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 140,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L140"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "put_u16",
+                  "access": "protected",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    },
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                    "line": 144,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L144"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 40,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L40"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "LACPDU",
+              "underlying": "LACP",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 150,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L150"
+              }
+            },
+            {
+              "type": "class",
               "name": "LCP",
               "brief": "Represents the PPP Link Control Protocol (LCP).",
               "description": "Uses the generic PPP sub-protocol implementation provided by `PPPsp`.",
@@ -4410,6 +5985,39 @@
                 "file": "include/lynx/protocols/ll/ppp/lcp.h",
                 "line": 40,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/ppp/lcp.h#L40"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "LinkAggregationControl",
+              "underlying": "LACP",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 151,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L151"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "LinkLayerDiscovery",
+              "underlying": "LLDP",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 295,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L295"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "LinkOAM",
+              "underlying": "OAMPDU",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/oam.h",
+                "line": 46,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L46"
               }
             },
             {
@@ -4631,6 +6239,1113 @@
                 "file": "include/lynx/protocols/ll/llc.h",
                 "line": 23,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/llc.h#L23"
+              }
+            },
+            {
+              "type": "class",
+              "name": "LLDP",
+              "brief": "IEEE 802.1AB LLDP data unit, read-only.",
+              "description": "Carried after an Ethernet header with EtherType 0x88CC. The payload is a list of TLVs; Chassis ID, Port ID and TTL must come first, in that order. An End TLV closes the list and is optional, anything after it (Ethernet padding) is ignored.\n\nParsing only: building an LLDPDU is not supported yet, since there is no fixed header to allocate.",
+              "bases": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "LLDP",
+                  "access": "public",
+                  "flags": [
+                    "explicit",
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "view"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 115,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L115"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 119,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L119"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "check",
+                  "access": "public",
+                  "brief": "Validates the TLV list.",
+                  "description": "Every TLV must fit in the data, the first three must be Chassis ID, Port ID and TTL, TTL must be 2 bytes, Chassis ID and Port ID must be 2 to 256 bytes (subtype + 1..255), and an End TLV must have length 0.",
+                  "flags": [
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 128,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L128"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "reset",
+                  "access": "public",
+                  "brief": "Restarts cursor traversal at the first TLV.",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 168,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L168"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "next",
+                  "access": "public",
+                  "brief": "Advances the cursor.",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "return": {
+                    "type": "bool",
+                    "description": "`true` if a TLV is now current. `false` at the end of the list or on a malformed TLV; current(&ok) tells which."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 180,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L180"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "current",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "ok",
+                      "type": "bool*",
+                      "default": "nullptr",
+                      "description": "If non-null, set to `false` only if next() hit a malformed TLV."
+                    }
+                  ],
+                  "return": {
+                    "type": "lldp_tlv",
+                    "description": "The TLV the cursor is on, or the last valid one once it has stopped."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 201,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L201"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "count",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t",
+                    "description": "Number of TLVs, including the End TLV if present."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 207,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L207"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "find",
+                  "access": "public",
+                  "brief": "Finds a TLV by type without moving the cursor.",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "type_",
+                      "type": "uint8_t",
+                      "description": "Type code to look for."
+                    },
+                    {
+                      "name": "nth",
+                      "type": "uint32_t",
+                      "default": "0",
+                      "description": "Which match to return; some types (Management Address, Organizationally Specific) may repeat."
+                    }
+                  ],
+                  "return": {
+                    "type": "lldp_tlv",
+                    "description": "The TLV, or an invalid node (ok() false) if there is none."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 225,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L225"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "chassis_id",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "lldp_tlv",
+                    "description": "The Chassis ID TLV; subtype() gives its subtype."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 236,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L236"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "port_id",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "lldp_tlv",
+                    "description": "The Port ID TLV; subtype() gives its subtype."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 239,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L239"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "ttl",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t",
+                    "description": "Time to live in seconds, or 0 if absent."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 242,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L242"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "port_description",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 244,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L244"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "system_name",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 248,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L248"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "system_description",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 252,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L252"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "capabilities",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t",
+                    "description": "System capabilities bitmap (LLDP_CAP_*), or 0 if absent."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 257,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L257"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "enabled_capabilities",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t",
+                    "description": "Enabled capabilities bitmap (LLDP_CAP_*), or 0 if absent."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 262,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L262"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 113,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L113"
+              }
+            },
+            {
+              "type": "class",
+              "name": "lldp_tlv",
+              "brief": "One LLDP TLV: a 2-byte header followed by the value.",
+              "description": "Header layout, big endian:\n\n```cpp\n| TYPE: 7 bits | LENGTH: 9 bits | VALUE: LENGTH bytes |\n```\n\nA default-constructed or truncated node is invalid (ok() is false); its type() and length() return 0, which is also the End TLV's type, so check ok() before trusting a 0.",
+              "bases": [
+                {
+                  "name": "view",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "view",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "method",
+                  "name": "type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t",
+                    "description": "The 7-bit type code."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 54,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L54"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t",
+                    "description": "The 9-bit value length declared in the header."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 60,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L60"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "value",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view",
+                    "description": "The value bytes, clamped to what this node actually holds."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 66,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L66"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "u16",
+                  "access": "public",
+                  "brief": "Reads a big-endian 16-bit integer from the value.",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t",
+                      "default": "0",
+                      "description": "Byte offset inside the value."
+                    }
+                  ],
+                  "return": {
+                    "type": "uint16_t",
+                    "description": "The integer, or 0 if the value is too short."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 78,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L78"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "u32",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t",
+                    "description": "A big-endian 32-bit integer from the start of the value, or 0."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 87,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L87"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t",
+                    "description": "The first value byte. For Chassis ID and Port ID this is the subtype."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lldp.h",
+                    "line": 96,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L96"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 49,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L49"
+              }
+            },
+            {
+              "type": "class",
+              "name": "Marker",
+              "brief": "IEEE 802.3ad/802.1AX Marker and Marker Response PDU.",
+              "bases": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "Marker",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "view",
+                      "default": "{}"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 18,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L18"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "Marker",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "tlv_type_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "request_port_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "request_system_",
+                      "type": "const mn_mac&"
+                    },
+                    {
+                      "name": "transaction_id_",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 20,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L20"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 35,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L35"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 36,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L36"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 37,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L37"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 38,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L38"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 39,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L39"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 40,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L40"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 41,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L41"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 42,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L42"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 43,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L43"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "request_port",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 44,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L44"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "request_port",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 45,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L45"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "request_system",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "mn_mac"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 46,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L46"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "request_system",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "const mn_mac&"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 47,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L47"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "transaction_id",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 48,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L48"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "transaction_id",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 49,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L49"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 50,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L50"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 51,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L51"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 52,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L52"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "terminator_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 53,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L53"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "is_response",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 54,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L54"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "check",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 55,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L55"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "get_u16",
+                  "access": "protected",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 60,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L60"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "put_u16",
+                  "access": "protected",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    },
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 64,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L64"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "get_u32",
+                  "access": "protected",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 68,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L68"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "put_u32",
+                  "access": "protected",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    },
+                    {
+                      "name": "v",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/marker.h",
+                    "line": 72,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L72"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 16,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L16"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "MarkerResponse",
+              "underlying": "Marker",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 78,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L78"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "MarkerResponsePDU",
+              "underlying": "Marker",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 79,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L79"
               }
             },
             {
@@ -5361,6 +8076,230 @@
             },
             {
               "type": "class",
+              "name": "OAMPDU",
+              "brief": "IEEE 802.3ah Link OAM PDU (fixed control header).",
+              "bases": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "OAMPDU",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "view",
+                      "default": "{}"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 14,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L14"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "OAMPDU",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "flags_",
+                      "type": "uint16_t"
+                    },
+                    {
+                      "name": "code_",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 16,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L16"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 24,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L24"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 25,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L25"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "subtype",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 26,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L26"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "flags",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 28,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L28"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "flags",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 33,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L33"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "code",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 38,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L38"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "code",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 39,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L39"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "check",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/lacp/oam.h",
+                    "line": 41,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L41"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/oam.h",
+                "line": 12,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L12"
+              }
+            },
+            {
+              "type": "class",
               "name": "Packet",
               "bases": [
                 {
@@ -5442,6 +8381,488 @@
                 "file": "include/lynx/protocols/il/packet.h",
                 "line": 7,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/il/packet.h#L7"
+              }
+            },
+            {
+              "type": "class",
+              "name": "PAgP",
+              "brief": "Cisco Port Aggregation Protocol message.",
+              "bases": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "ProtocolBaseObject",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "PAgP",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "view",
+                      "default": "{}"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 75,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L75"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "PAgP",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "version_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "action_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "flags_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "reserved_",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 77,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L77"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 86,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L86"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 88,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L88"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 89,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L89"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "action",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 91,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L91"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "action",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 92,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L92"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "flags",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 94,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L94"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "flags",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 95,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L95"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "reserved",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 97,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L97"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "reserved",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 98,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L98"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "check",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 100,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L100"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_count",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t",
+                    "description": "Number of complete TLVs following the fixed PAgP header."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 105,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L105"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv_at",
+                  "access": "public",
+                  "brief": "Returns a TLV by its zero-based index.",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "index",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "pagp_tlv",
+                    "description": "The TLV, or an invalid node if out of range or malformed."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 121,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L121"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "tlv",
+                  "access": "public",
+                  "brief": "Finds the first TLV with the requested type.",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "type_",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "pagp_tlv",
+                    "description": "The matching TLV, or an invalid node if absent or malformed."
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 138,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L138"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "get_u16",
+                  "access": "protected",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "params": [
+                    {
+                      "name": "off",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 147,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L147"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 73,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L73"
+              }
+            },
+            {
+              "type": "class",
+              "name": "pagp_tlv",
+              "brief": "One PAgP TLV record.",
+              "description": "PAgP TLVs use a big-endian 16-bit type and 16-bit length. The length includes the 4-byte TLV header.",
+              "bases": [
+                {
+                  "name": "view",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "view",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "method",
+                  "name": "type",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 36,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L36"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "length",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 43,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L43"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "value",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 50,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L50"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "u16",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 57,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L57"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "u32",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/pagp.h",
+                    "line": 64,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L64"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 32,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L32"
               }
             },
             {
@@ -5599,6 +9020,17 @@
                 "file": "include/lynx/protocols/ll/ppp/auth/pap.h",
                 "line": 23,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/ppp/auth/pap.h#L23"
+              }
+            },
+            {
+              "type": "alias",
+              "name": "PortAggregationProtocol",
+              "underlying": "PAgP",
+              "style": "using",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 154,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L154"
               }
             },
             {
@@ -7758,8 +11190,8 @@
                   ],
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 25,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L25"
+                    "line": 27,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L27"
                   }
                 },
                 {
@@ -7784,8 +11216,8 @@
                   ],
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 34,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L34"
+                    "line": 36,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L36"
                   }
                 },
                 {
@@ -7803,8 +11235,8 @@
                   },
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 45,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L45"
+                    "line": 47,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L47"
                   }
                 },
                 {
@@ -7822,8 +11254,8 @@
                   },
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 50,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L50"
+                    "line": 52,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L52"
                   }
                 },
                 {
@@ -7844,8 +11276,8 @@
                   },
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 56,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L56"
+                    "line": 58,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L58"
                   }
                 },
                 {
@@ -7863,8 +11295,8 @@
                   },
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 63,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L63"
+                    "line": 65,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L65"
                   }
                 },
                 {
@@ -7885,8 +11317,8 @@
                   },
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 69,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L69"
+                    "line": 71,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L71"
                   }
                 },
                 {
@@ -7903,15 +11335,51 @@
                   },
                   "source": {
                     "file": "include/lynx/protocols/ll/snap.h",
-                    "line": 74,
-                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L74"
+                    "line": 76,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L76"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "is_pagp",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/snap.h",
+                    "line": 80,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L80"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "is_cdp",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/ll/snap.h",
+                    "line": 84,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L84"
                   }
                 }
               ],
               "source": {
                 "file": "include/lynx/protocols/ll/snap.h",
-                "line": 23,
-                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L23"
+                "line": 25,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L25"
               }
             },
             {
@@ -10592,6 +14060,127 @@
             },
             {
               "type": "variable",
+              "name": "CDP_HDR_LEN",
+              "field_type": "icu32",
+              "value": "4",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 10,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L10"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_ADDRESSES",
+              "field_type": "icu16",
+              "value": "0x0002",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 13,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L13"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_CAPABILITIES",
+              "field_type": "icu16",
+              "value": "0x0004",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 15,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L15"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_DEVICE_ID",
+              "field_type": "icu16",
+              "value": "0x0001",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 12,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L12"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_DUPLEX",
+              "field_type": "icu16",
+              "value": "0x000B",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 20,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L20"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_IP_PREFIX",
+              "field_type": "icu16",
+              "value": "0x0007",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 18,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L18"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_NATIVE_VLAN",
+              "field_type": "icu16",
+              "value": "0x000A",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 19,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L19"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_PLATFORM",
+              "field_type": "icu16",
+              "value": "0x0006",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 17,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L17"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_PORT_ID",
+              "field_type": "icu16",
+              "value": "0x0003",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 14,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L14"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_VERSION",
+              "field_type": "icu16",
+              "value": "0x0005",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 16,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L16"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "CDP_TLV_VTP_DOMAIN",
+              "field_type": "icu16",
+              "value": "0x0009",
+              "source": {
+                "file": "include/lynx/protocols/ll/cdp.h",
+                "line": 21,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/cdp.h#L21"
+              }
+            },
+            {
+              "type": "variable",
               "name": "CHAP_CODE_CHALLENGE",
               "field_type": "icu8",
               "value": "1",
@@ -11661,6 +15250,215 @@
             },
             {
               "type": "variable",
+              "name": "LACP_ACTOR_INFO_TLV",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 18,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L18"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_ACTOR_LENGTH",
+              "field_type": "icu16",
+              "value": "20",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 23,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L23"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_COLLECTOR_INFO_TLV",
+              "field_type": "icu8",
+              "value": "0x03",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 20,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L20"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_COLLECTOR_LENGTH",
+              "field_type": "icu16",
+              "value": "16",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 25,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L25"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_HDR_LEN",
+              "field_type": "icu32",
+              "value": "124",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 28,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L28"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_PARTNER_INFO_TLV",
+              "field_type": "icu8",
+              "value": "0x02",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 19,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L19"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_PARTNER_LENGTH",
+              "field_type": "icu16",
+              "value": "20",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 24,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L24"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_ACTIVITY",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 30,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L30"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_AGGREGATION",
+              "field_type": "icu8",
+              "value": "0x04",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 32,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L32"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_COLLECTING",
+              "field_type": "icu8",
+              "value": "0x10",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 34,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L34"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_DEFAULTED",
+              "field_type": "icu8",
+              "value": "0x40",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 36,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L36"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_DISTRIBUTING",
+              "field_type": "icu8",
+              "value": "0x20",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 35,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L35"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_EXPIRED",
+              "field_type": "icu8",
+              "value": "0x80",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 37,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L37"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_SYNCHRONIZATION",
+              "field_type": "icu8",
+              "value": "0x08",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 33,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L33"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_STATE_TIMEOUT",
+              "field_type": "icu8",
+              "value": "0x02",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 31,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L31"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_SUBTYPE",
+              "field_type": "icu8",
+              "value": "SLOW_SUBTYPE_LACP",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 15,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L15"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_TERMINATOR_LENGTH",
+              "field_type": "icu16",
+              "value": "0",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 26,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L26"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_TERMINATOR_TLV",
+              "field_type": "icu8",
+              "value": "0x00",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 21,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L21"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LACP_VERSION_1",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 16,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L16"
+              }
+            },
+            {
+              "type": "variable",
               "name": "LCP_CODE_CODE_REJ",
               "field_type": "icu8",
               "value": "7",
@@ -11903,6 +15701,318 @@
             },
             {
               "type": "variable",
+              "name": "LLDP_CAP_BRIDGE",
+              "field_type": "icu16",
+              "value": "0x0004",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 30,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L30"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_DOCSIS_CABLE",
+              "field_type": "icu16",
+              "value": "0x0040",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 34,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L34"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_OTHER",
+              "field_type": "icu16",
+              "value": "0x0001",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 28,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L28"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_REPEATER",
+              "field_type": "icu16",
+              "value": "0x0002",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 29,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L29"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_ROUTER",
+              "field_type": "icu16",
+              "value": "0x0010",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 32,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L32"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_STATION_ONLY",
+              "field_type": "icu16",
+              "value": "0x0080",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 35,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L35"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_TELEPHONE",
+              "field_type": "icu16",
+              "value": "0x0020",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 33,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L33"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_CAP_WLAN_ACCESS_PT",
+              "field_type": "icu16",
+              "value": "0x0008",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 31,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L31"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_ETHERTYPE",
+              "field_type": "icu16",
+              "value": "0x88CC",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 9,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L9"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_HDR_LEN",
+              "field_type": "icu32",
+              "value": "0",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 11,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L11"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_MCAST_MAC",
+              "flags": [
+                "inline",
+                "constexpr"
+              ],
+              "field_type": "uint8_t[6]",
+              "value": "{0x01, 0x80, 0xC2, 0x00, 0x00, 0x0E}",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 15,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L15"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_CHASSIS_ID",
+              "field_type": "icu8",
+              "value": "1",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 18,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L18"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_END_OF_LLDPDU",
+              "field_type": "icu8",
+              "value": "0",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 17,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L17"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_MANAGEMENT_ADDRESS",
+              "field_type": "icu8",
+              "value": "8",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 25,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L25"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_MAX_LEN",
+              "field_type": "icu32",
+              "value": "511",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 12,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L12"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_ORGANIZATIONALLY_SPECIFIC",
+              "field_type": "icu8",
+              "value": "127",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 26,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L26"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_PORT_DESCRIPTION",
+              "field_type": "icu8",
+              "value": "4",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 21,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L21"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_PORT_ID",
+              "field_type": "icu8",
+              "value": "2",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 19,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L19"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_SYSTEM_CAPABILITIES",
+              "field_type": "icu8",
+              "value": "7",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 24,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L24"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_SYSTEM_DESCRIPTION",
+              "field_type": "icu8",
+              "value": "6",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 23,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L23"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_SYSTEM_NAME",
+              "field_type": "icu8",
+              "value": "5",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 22,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L22"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "LLDP_TLV_TTL",
+              "field_type": "icu8",
+              "value": "3",
+              "source": {
+                "file": "include/lynx/protocols/ll/lldp.h",
+                "line": 20,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lldp.h#L20"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "MARKER_HDR_LEN",
+              "field_type": "icu32",
+              "value": "124",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 13,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L13"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "MARKER_INFO_TLV",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 10,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L10"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "MARKER_RESPONSE_TLV",
+              "field_type": "icu8",
+              "value": "0x02",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 11,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L11"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "MARKER_SUBTYPE",
+              "field_type": "icu8",
+              "value": "0x02",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 8,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L8"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "MARKER_TERMINATOR_TLV",
+              "field_type": "icu8",
+              "value": "0x00",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 12,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L12"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "MARKER_VERSION_1",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/marker.h",
+                "line": 9,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/marker.h#L9"
+              }
+            },
+            {
+              "type": "variable",
               "name": "MSTP_CFG_DIGEST_LEN",
               "field_type": "icu32",
               "value": "16",
@@ -11965,6 +16075,171 @@
                 "file": "include/lynx/protocols/ll/stp/mstp.h",
                 "line": 10,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/stp/mstp.h#L10"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OAM_HDR_LEN",
+              "field_type": "icu32",
+              "value": "4",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/oam.h",
+                "line": 9,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L9"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OAM_SUBTYPE",
+              "field_type": "icu8",
+              "value": "0x03",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/oam.h",
+                "line": 8,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L8"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_HDR_LEN",
+              "field_type": "icu32",
+              "value": "4",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 10,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L10"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_DEVICE_ID",
+              "field_type": "icu16",
+              "value": "0x0001",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 14,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L14"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_DEVICE_NAME",
+              "field_type": "icu16",
+              "value": "0x000A",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 23,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L23"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_LEARN_CAPABILITY",
+              "field_type": "icu16",
+              "value": "0x0002",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 15,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L15"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PARTNER_COUNT",
+              "field_type": "icu16",
+              "value": "0x0007",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 20,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L20"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PARTNER_DEVICE_ID",
+              "field_type": "icu16",
+              "value": "0x0005",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 18,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L18"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PARTNER_GROUP_CAPACITY",
+              "field_type": "icu16",
+              "value": "0x0008",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 21,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L21"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PARTNER_GROUP_ID",
+              "field_type": "icu16",
+              "value": "0x0009",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 22,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L22"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PARTNER_PORT_ID",
+              "field_type": "icu16",
+              "value": "0x0006",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 19,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L19"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PORT_NAME",
+              "field_type": "icu16",
+              "value": "0x000B",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 24,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L24"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_PORT_PRIORITY",
+              "field_type": "icu16",
+              "value": "0x0003",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 16,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L16"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_TLV_REQUEST_IP_ADDRESS",
+              "field_type": "icu16",
+              "value": "0x0004",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 17,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L17"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "PAGP_VERSION_1",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/pagp.h",
+                "line": 12,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/pagp.h#L12"
               }
             },
             {
@@ -12826,6 +17101,50 @@
             },
             {
               "type": "variable",
+              "name": "SLOW_PROTOCOLS_ETHERTYPE",
+              "field_type": "icu16",
+              "value": "0x8809",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 9,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L9"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "SLOW_SUBTYPE_LACP",
+              "field_type": "icu8",
+              "value": "0x01",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 11,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L11"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "SLOW_SUBTYPE_MARKER",
+              "field_type": "icu8",
+              "value": "0x02",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 12,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L12"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "SLOW_SUBTYPE_OAM",
+              "field_type": "icu8",
+              "value": "0x03",
+              "source": {
+                "file": "include/lynx/protocols/ll/lacp/lacp.h",
+                "line": 13,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/lacp.h#L13"
+              }
+            },
+            {
+              "type": "variable",
               "name": "SNAP_HDR_LEN",
               "field_type": "icu32",
               "value": "5",
@@ -12859,6 +17178,28 @@
             },
             {
               "type": "variable",
+              "name": "SNAP_PID_CDP",
+              "field_type": "icu16",
+              "value": "0x2000",
+              "source": {
+                "file": "include/lynx/protocols/ll/snap.h",
+                "line": 16,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L16"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "SNAP_PID_PAGP",
+              "field_type": "icu16",
+              "value": "0x0104",
+              "source": {
+                "file": "include/lynx/protocols/ll/snap.h",
+                "line": 15,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L15"
+              }
+            },
+            {
+              "type": "variable",
               "name": "SNAP_PID_PVST",
               "field_type": "icu16",
               "value": "0x010B",
@@ -12875,8 +17216,8 @@
               "value": "0x8100",
               "source": {
                 "file": "include/lynx/protocols/ll/snap.h",
-                "line": 15,
-                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L15"
+                "line": 17,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/snap.h#L17"
               }
             },
             {
