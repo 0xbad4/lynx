@@ -51,3 +51,4 @@ All notable changes to this project are documented in this file.
 - LLC and SNAP protocols
 - Link Aggregation: LACP (Marker, OAM), PAgP
 - Link Discovery: LLDP, CDP
+- OSPFv2

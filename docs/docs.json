@@ -241,6 +241,1890 @@
               ]
             },
             {
+              "name": "ospf",
+              "type": "namespace",
+              "content": [
+                {
+                  "type": "class",
+                  "name": "DBD",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "DBD",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 15,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L15"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "DBD",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 17,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L17"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 26,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L26"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "interface_mtu",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint16_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 28,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L28"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "interface_mtu",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint16_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 29,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L29"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "options",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint8_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 31,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L31"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "options",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint8_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 32,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L32"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "flags",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint8_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 34,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L34"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "flags",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint8_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 35,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L35"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "dd_sequence",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 37,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L37"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "dd_sequence",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 38,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L38"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "init",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 40,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L40"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "more",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 41,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L41"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "master",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 42,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L42"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "check",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                        "line": 44,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L44"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                    "line": 13,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L13"
+                  }
+                },
+                {
+                  "type": "class",
+                  "name": "Hello",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "Hello",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 11,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L11"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "Hello",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 13,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L13"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 25,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L25"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "network_mask",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 27,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L27"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "network_mask",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 28,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L28"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hello_interval",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint16_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 30,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L30"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hello_interval",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint16_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 31,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L31"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "options",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint8_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 33,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L33"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "options",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint8_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 34,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L34"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "router_priority",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint8_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 36,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L36"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "router_priority",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint8_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 37,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L37"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "router_dead_interval",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 39,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L39"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "router_dead_interval",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 40,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L40"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "designated_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 42,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L42"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "designated_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 43,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L43"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "backup_designated_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 45,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L45"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "backup_designated_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 46,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L46"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "neighbor_count",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 48,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L48"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "neighbor",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "params": [
+                        {
+                          "name": "index",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/hello.h",
+                        "line": 53,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L53"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/hello.h",
+                    "line": 9,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L9"
+                  }
+                },
+                {
+                  "type": "alias",
+                  "name": "LSA",
+                  "underlying": "LSAHeader",
+                  "style": "using",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 96,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L96"
+                  }
+                },
+                {
+                  "type": "class",
+                  "name": "LSACK",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "LSACK",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                        "line": 10,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L10"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "LSACK",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                        "line": 11,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L11"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                        "line": 13,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L13"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "acknowledgement_count",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                        "line": 15,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L15"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "acknowledgement",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "params": [
+                        {
+                          "name": "index",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "view"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                        "line": 20,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L20"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "check",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                        "line": 26,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L26"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsack.h",
+                    "line": 8,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsack.h#L8"
+                  }
+                },
+                {
+                  "type": "class",
+                  "name": "LSAHeader",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "LSAHeader",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 17,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L17"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "LSAHeader",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 19,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L19"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 33,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L33"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_age",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint16_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 37,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L37"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_age",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint16_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 38,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L38"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "options",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint8_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 40,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L40"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "options",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint8_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 41,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L41"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_type",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint8_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 43,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L43"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_type",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint8_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 44,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L44"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "link_state_id",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 46,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L46"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "link_state_id",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 49,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L49"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "advertising_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 53,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L53"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "advertising_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 56,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L56"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_sequence",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 60,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L60"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_sequence",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 61,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L61"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "checksum",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint16_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 63,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L63"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "checksum",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint16_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 64,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L64"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "length",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint16_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 66,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L66"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "length",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint16_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 67,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L67"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "check",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                        "line": 69,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L69"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 15,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L15"
+                  }
+                },
+                {
+                  "type": "class",
+                  "name": "LSR",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "LSR",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 44,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L44"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "LSR",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 45,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L45"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 47,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L47"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "request_count",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 49,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L49"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "request",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "params": [
+                        {
+                          "name": "index",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "view"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 54,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L54"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "check",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 59,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L59"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                    "line": 42,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L42"
+                  }
+                },
+                {
+                  "type": "class",
+                  "name": "LSRRequest",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "LSRRequest",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 11,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L11"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "LSRRequest",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 13,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L13"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 19,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L19"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_type",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 21,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L21"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "ls_type",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 22,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L22"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "link_state_id",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 24,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L24"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "link_state_id",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 25,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L25"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "advertising_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const mn_ipv4&"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 27,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L27"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "advertising_router",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "mn_ipv4"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                        "line": 28,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L28"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                    "line": 9,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L9"
+                  }
+                },
+                {
+                  "type": "class",
+                  "name": "LSU",
+                  "bases": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "parent": [
+                    {
+                      "name": "ProtocolBaseObject",
+                      "access": "public"
+                    }
+                  ],
+                  "content": [
+                    {
+                      "type": "constructor",
+                      "name": "LSU",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "const view&"
+                        }
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 9,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L9"
+                      }
+                    },
+                    {
+                      "type": "constructor",
+                      "name": "LSU",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 11,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L11"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "hsize",
+                      "access": "public",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 17,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L17"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "lsa_count",
+                      "access": "public",
+                      "flags": [
+                        "noexcept"
+                      ],
+                      "params": [
+                        {
+                          "name": "v",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 19,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L19"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "lsa_count",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "uint32_t"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 24,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L24"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "payload_lsas",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "view"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 30,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L30"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "check",
+                      "access": "public",
+                      "flags": [
+                        "noexcept",
+                        "override",
+                        "nodiscard"
+                      ],
+                      "return": {
+                        "type": "bool"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 34,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L34"
+                      }
+                    },
+                    {
+                      "type": "method",
+                      "name": "patch",
+                      "access": "protected",
+                      "flags": [
+                        "const",
+                        "noexcept",
+                        "override"
+                      ],
+                      "params": [
+                        {
+                          "name": "",
+                          "type": "Buffer&"
+                        },
+                        {
+                          "name": "",
+                          "type": "uint32_t"
+                        }
+                      ],
+                      "return": {
+                        "type": "void"
+                      },
+                      "source": {
+                        "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                        "line": 58,
+                        "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L58"
+                      }
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsu.h",
+                    "line": 7,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsu.h#L7"
+                  }
+                },
+                {
+                  "type": "alias",
+                  "name": "Packet",
+                  "underlying": "OSPF",
+                  "style": "using",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 237,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L237"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_DBD_HDR_LEN",
+                  "field_type": "icu32",
+                  "value": "8",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                    "line": 7,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L7"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_DBD_INIT_FLAG",
+                  "field_type": "icu8",
+                  "value": "0x04",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                    "line": 10,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L10"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_DBD_MASTER_FLAG",
+                  "field_type": "icu8",
+                  "value": "0x01",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                    "line": 11,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L11"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_DBD_MORE_FLAG",
+                  "field_type": "icu8",
+                  "value": "0x02",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/dbd.h",
+                    "line": 9,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/dbd.h#L9"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_HELLO_HDR_LEN",
+                  "field_type": "icu32",
+                  "value": "20",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/hello.h",
+                    "line": 7,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/hello.h#L7"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSA_EXTERNAL",
+                  "field_type": "icu8",
+                  "value": "5",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 13,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L13"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSA_HDR_LEN",
+                  "field_type": "icu32",
+                  "value": "20",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 7,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L7"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSA_NETWORK",
+                  "field_type": "icu8",
+                  "value": "2",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 10,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L10"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSA_ROUTER",
+                  "field_type": "icu8",
+                  "value": "1",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 9,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L9"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSA_SUMMARY_ASBR",
+                  "field_type": "icu8",
+                  "value": "4",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 12,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L12"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSA_SUMMARY_NETWORK",
+                  "field_type": "icu8",
+                  "value": "3",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsa.h",
+                    "line": 11,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsa.h#L11"
+                  }
+                },
+                {
+                  "type": "variable",
+                  "name": "OSPF_LSR_HDR_LEN",
+                  "field_type": "icu32",
+                  "value": "12",
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/lsr.h",
+                    "line": 7,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/lsr.h#L7"
+                  }
+                }
+              ]
+            },
+            {
               "name": "ppp",
               "type": "namespace",
               "content": [
@@ -8300,6 +10184,568 @@
             },
             {
               "type": "class",
+              "name": "OSPF",
+              "brief": "OSPFv2 packet header.",
+              "bases": [
+                {
+                  "name": "Segment",
+                  "access": "public"
+                }
+              ],
+              "parent": [
+                {
+                  "name": "Segment",
+                  "access": "public"
+                }
+              ],
+              "content": [
+                {
+                  "type": "constructor",
+                  "name": "OSPF",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "const view&"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 34,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L34"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "OSPF",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 38,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L38"
+                  }
+                },
+                {
+                  "type": "constructor",
+                  "name": "OSPF",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "packet_type_",
+                      "type": "uint8_t"
+                    },
+                    {
+                      "name": "router_id_",
+                      "type": "const mn_ipv4&"
+                    },
+                    {
+                      "name": "area_id_",
+                      "type": "const mn_ipv4&"
+                    },
+                    {
+                      "name": "auth_type_",
+                      "type": "uint16_t",
+                      "default": "OSPF_AUTH_NONE"
+                    }
+                  ],
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 56,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L56"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "hsize",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 75,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L75"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "proto",
+                  "access": "public",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 79,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L79"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "v",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 83,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L83"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "version",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 87,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L87"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "packet_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "t",
+                      "type": "uint8_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 91,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L91"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "packet_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint8_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 95,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L95"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "packet_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "len",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 99,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L99"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "packet_length",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 104,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L104"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "router_id",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "id",
+                      "type": "const mn_ipv4&"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 110,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L110"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "router_id",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "mn_ipv4"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 114,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L114"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "area_id",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "id",
+                      "type": "const mn_ipv4&"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 118,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L118"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "area_id",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "mn_ipv4"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 122,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L122"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "checksum",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "cs",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 126,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L126"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "checksum",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 131,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L131"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "type",
+                      "type": "uint16_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 137,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L137"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth_type",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint16_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 142,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L142"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth0",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "value",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 148,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L148"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth0",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 153,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L153"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth1",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "value",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 159,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L159"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth1",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "uint32_t"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 164,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L164"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth",
+                  "access": "public",
+                  "flags": [
+                    "noexcept"
+                  ],
+                  "params": [
+                    {
+                      "name": "bytes",
+                      "type": "view"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 170,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L170"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "auth",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "view"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 176,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L176"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "check",
+                  "access": "public",
+                  "flags": [
+                    "noexcept",
+                    "override",
+                    "nodiscard"
+                  ],
+                  "return": {
+                    "type": "bool"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 180,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L180"
+                  }
+                },
+                {
+                  "type": "method",
+                  "name": "patch",
+                  "access": "protected",
+                  "flags": [
+                    "const",
+                    "noexcept",
+                    "override"
+                  ],
+                  "params": [
+                    {
+                      "name": "buffer",
+                      "type": "Buffer&"
+                    },
+                    {
+                      "name": "hoff",
+                      "type": "uint32_t"
+                    }
+                  ],
+                  "return": {
+                    "type": "void"
+                  },
+                  "source": {
+                    "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                    "line": 196,
+                    "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L196"
+                  }
+                }
+              ],
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 32,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L32"
+              }
+            },
+            {
+              "type": "class",
               "name": "Packet",
               "bases": [
                 {
@@ -16097,6 +18543,118 @@
                 "file": "include/lynx/protocols/ll/lacp/oam.h",
                 "line": 8,
                 "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/ll/lacp/oam.h#L8"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_AUTH_CRYPTO",
+              "field_type": "icu16",
+              "value": "2",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 29,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L29"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_AUTH_NONE",
+              "field_type": "icu16",
+              "value": "0",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 27,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L27"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_AUTH_SIMPLE",
+              "field_type": "icu16",
+              "value": "1",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 28,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L28"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_DB_DESC",
+              "field_type": "icu8",
+              "value": "2",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 22,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L22"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_HDR_LEN",
+              "brief": "Fixed length of an OSPFv2 header in bytes.",
+              "field_type": "icu32",
+              "value": "24",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 19,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L19"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_HELLO",
+              "field_type": "icu8",
+              "value": "1",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 21,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L21"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_IP_PROTO",
+              "brief": "IPv4 protocol number used by OSPF packets.",
+              "field_type": "icu8",
+              "value": "89",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 16,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L16"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_LS_ACK",
+              "field_type": "icu8",
+              "value": "5",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 25,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L25"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_LS_REQ",
+              "field_type": "icu8",
+              "value": "3",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 23,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L23"
+              }
+            },
+            {
+              "type": "variable",
+              "name": "OSPF_LS_UPDATE",
+              "field_type": "icu8",
+              "value": "4",
+              "source": {
+                "file": "include/lynx/protocols/tl/ospf/ospf.h",
+                "line": 24,
+                "url": "https://github.com/0xbad4/lynx/blob/main/include/lynx/protocols/tl/ospf/ospf.h#L24"
               }
             },
             {

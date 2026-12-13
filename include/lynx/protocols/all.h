@@ -11,6 +11,7 @@
 #include "lynx/protocols/tl/sctp.h"
 #include "lynx/protocols/tl/icmp.h"
 #include "lynx/protocols/tl/icmpv6.h"
+#include "lynx/protocols/tl/ospf/ospf.h"
 
 #include "lynx/protocols/il/arp.h"
 #include "lynx/protocols/il/ipv6.h"
